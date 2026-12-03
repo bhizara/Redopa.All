@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/API/">
+    <Project Path="Redopa.DataHub.API/Redopa.DataHub.API.csproj" Id="819b8365-837f-489d-ae79-9878d2c49021">
+      <BuildDependency Project="Redopa.DataHub.Database/Redopa.DataHub.Database.csproj" />
+      <BuildDependency Project="Redopa.DataHub.Repositories/Redopa.DataHub.Repositories.csproj" />
+    </Project>
+    <Project Path="Redopa.DataHub.Repositories/Redopa.DataHub.Repositories.csproj" Id="b66d8fa2-8aa8-453b-9f66-00310e1efbc9">
+      <BuildDependency Project="Redopa.DataHub.Database/Redopa.DataHub.Database.csproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/Database/">
+    <Project Path="Redopa.DataHub.Database/Redopa.DataHub.Database.csproj" Id="0f260036-9532-4bc0-968a-019c621ac5d6" />
+  </Folder>
+</Solution>
