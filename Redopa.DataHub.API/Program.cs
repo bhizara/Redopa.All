@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Redopa.DataHub.Database.Models;
+using Redopa.DataHub.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,13 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<DataHubContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DataHubConnection")));
+
+builder.Services.Scan(scan => scan
+        .FromAssemblyOf<IStateRepository>()
+        .AddClasses()
+        .AsImplementedInterfaces()
+        .WithScopedLifetime());
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 
 
 var app = builder.Build();
